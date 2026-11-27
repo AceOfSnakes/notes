@@ -27,7 +27,7 @@
       .then(md => {
         document.getElementById('notes').innerHTML = marked.parse(md);
       });
-    fetch('NOTES.md')
+    fetch('README.md')
       .then(r => r.text())
       .then(md => {
         document.getElementById('content').innerHTML = marked.parse(md);
