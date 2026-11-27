@@ -91,7 +91,11 @@ if "%PACKAGE_NAME%" == "pcre2" (
    set "CMAKE_FLAGS=%CMAKE_FLAGS% -DPCRE2_BUILD_PCRE2_16=ON -DPCRE2_BUILD_PCRE2_32=ON"
 )
 if "%PACKAGE_NAME%" == "apr-util" (
-    set "CMAKE_FLAGS=%CMAKE_FLAGS% -DAPR_INCLUDE_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\include -DAPR_LIBRARIES=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\lib\libapr-1.lib -DOPENSSL_ROOT_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\openssl3"
+   if "%LINK_TYPE%" == "static" (
+     set "CMAKE_FLAGS=%CMAKE_FLAGS% -DAPR_INCLUDE_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\include -DAPR_LIBRARIES=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\lib\apr-1.lib -DOPENSSL_ROOT_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\openssl3"
+   ) else (
+     set "CMAKE_FLAGS=%CMAKE_FLAGS% -DAPR_INCLUDE_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\include -DAPR_LIBRARIES=f:\usr\lib%ARCH%\%LINK_TYPE%\apr\lib\libapr-1.lib -DOPENSSL_ROOT_DIR=f:\usr\lib%ARCH%\%LINK_TYPE%\openssl3"
+   )
 )
 
 if "%LINK_TYPE%" == "static" (
